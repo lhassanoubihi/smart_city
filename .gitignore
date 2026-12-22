@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.DS_Store
+
+# Secrets locaux : ne jamais versionner ces fichiers.
+.env
+.env.*
+!.env.example
+wokwi/secrets.h
+wokwi/config.local.h
+server/.env
+*.log

@@ -1,0 +1,974 @@
+{
+  "version": 1,
+  "author": "The Smart City",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "left": 500,
+      "top": 350,
+      "attrs": {
+        "flashSize": "4"
+      }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht22",
+      "left": 40,
+      "top": 40,
+      "attrs": {
+        "temperature": "24",
+        "humidity": "45"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_dht",
+      "left": 40,
+      "top": 180,
+      "attrs": {
+        "value": "10000"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "left": 250,
+      "top": 40,
+      "attrs": {
+        "delayTime": "5"
+      }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "left": 460,
+      "top": 40,
+      "attrs": {
+        "lux": "500"
+      }
+    },
+    {
+      "type": "wokwi-gas-sensor",
+      "id": "mq2",
+      "left": 670,
+      "top": 40,
+      "attrs": {
+        "ppm": "214"
+      }
+    },
+    {
+      "type": "wokwi-ds18b20",
+      "id": "motor_temp",
+      "left": 880,
+      "top": 40,
+      "attrs": {
+        "temperature": "44",
+        "deviceID": "010203040506"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_ds18b20",
+      "left": 880,
+      "top": 180,
+      "attrs": {
+        "value": "4700"
+      }
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "mpu6050",
+      "left": 1090,
+      "top": 40,
+      "attrs": {
+        "accelZ": "1",
+        "temperature": "44"
+      }
+    },
+    {
+      "type": "board-bmp180",
+      "id": "bmp180",
+      "left": 1300,
+      "top": 40,
+      "attrs": {
+        "temperature": "24",
+        "pressure": "101325"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "left": 1510,
+      "top": 40,
+      "attrs": {
+        "pins": "i2c",
+        "i2cAddress": "0x27"
+      }
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "parking_distance",
+      "left": 40,
+      "top": 300,
+      "attrs": {
+        "distance": "80"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_parking_echo_top",
+      "left": -40,
+      "top": 470,
+      "attrs": {
+        "value": "1000"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_parking_echo_bottom",
+      "left": 120,
+      "top": 470,
+      "attrs": {
+        "value": "1800"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "tank_level",
+      "left": 300,
+      "top": 300,
+      "attrs": {
+        "value": "638"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "soil_moisture",
+      "left": 510,
+      "top": 300,
+      "attrs": {
+        "value": "512"
+      }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "wind_speed",
+      "left": 720,
+      "top": 300,
+      "attrs": {
+        "value": "350"
+      }
+    },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid",
+      "left": 930,
+      "top": 300,
+      "attrs": {
+        "uid": "01:02:03:04"
+      }
+    },
+    {
+      "type": "wokwi-74hc595",
+      "id": "shift",
+      "left": 1160,
+      "top": 520,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_home",
+      "left": 1240,
+      "top": 300,
+      "attrs": {
+        "color": "white",
+        "label": "HOME"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led_home",
+      "left": 1175,
+      "top": 390,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_factory",
+      "left": 1430,
+      "top": 300,
+      "attrs": {
+        "color": "red",
+        "label": "FACTORY"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led_factory",
+      "left": 1365,
+      "top": 390,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_agriculture",
+      "left": 1240,
+      "top": 520,
+      "attrs": {
+        "color": "green",
+        "label": "AGRI"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led_agriculture",
+      "left": 1175,
+      "top": 610,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_energy",
+      "left": 1430,
+      "top": 520,
+      "attrs": {
+        "color": "yellow",
+        "label": "ENERGY"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led_energy",
+      "left": 1365,
+      "top": 610,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_civic",
+      "left": 1620,
+      "top": 520,
+      "attrs": {
+        "color": "blue",
+        "label": "CIVIC"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led_civic",
+      "left": 1555,
+      "top": 610,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_street",
+      "left": 1810,
+      "top": 520,
+      "attrs": {
+        "color": "white",
+        "label": "STREET"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_led_street",
+      "left": 1745,
+      "top": 610,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-servo",
+      "id": "barrier_servo",
+      "left": 1620,
+      "top": 300,
+      "attrs": {
+        "horn": "single"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzzer",
+      "left": 1810,
+      "top": 300,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_pump",
+      "left": 40,
+      "top": 650,
+      "attrs": {
+        "transistor": "pnp"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "pump_load",
+      "left": 220,
+      "top": 750,
+      "attrs": {
+        "color": "blue",
+        "label": "RELAY_PUMP LOAD"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pump_load",
+      "left": 220,
+      "top": 860,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-relay-module",
+      "id": "relay_fan",
+      "left": 300,
+      "top": 650,
+      "attrs": {
+        "transistor": "pnp"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "fan_load",
+      "left": 480,
+      "top": 750,
+      "attrs": {
+        "color": "green",
+        "label": "RELAY_FAN LOAD"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_fan_load",
+      "left": 480,
+      "top": 860,
+      "attrs": {
+        "value": "330"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX0",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX0",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dht22:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht22:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "dht22:SDA",
+      "esp:D4",
+      "green",
+      []
+    ],
+    [
+      "dht22:SDA",
+      "r_dht:1",
+      "green",
+      []
+    ],
+    [
+      "r_dht:2",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "pir:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "pir:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "pir:OUT",
+      "esp:D27",
+      "green",
+      []
+    ],
+    [
+      "ldr:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "ldr:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "ldr:AO",
+      "esp:D34",
+      "green",
+      []
+    ],
+    [
+      "mq2:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "mq2:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "mq2:DOUT",
+      "esp:D35",
+      "green",
+      []
+    ],
+    [
+      "motor_temp:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "motor_temp:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "motor_temp:DQ",
+      "esp:D26",
+      "green",
+      []
+    ],
+    [
+      "motor_temp:DQ",
+      "r_ds18b20:1",
+      "green",
+      []
+    ],
+    [
+      "r_ds18b20:2",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "mpu6050:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "mpu6050:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "mpu6050:SDA",
+      "esp:D21",
+      "green",
+      []
+    ],
+    [
+      "mpu6050:SCL",
+      "esp:D22",
+      "green",
+      []
+    ],
+    [
+      "bmp180:3.3V",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "bmp180:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "bmp180:SDA",
+      "esp:D21",
+      "green",
+      []
+    ],
+    [
+      "bmp180:SCL",
+      "esp:D22",
+      "green",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "esp:D21",
+      "green",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "esp:D22",
+      "green",
+      []
+    ],
+    [
+      "parking_distance:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "parking_distance:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "parking_distance:TRIG",
+      "esp:RX2",
+      "green",
+      []
+    ],
+    [
+      "parking_distance:ECHO",
+      "r_parking_echo_top:1",
+      "green",
+      []
+    ],
+    [
+      "r_parking_echo_top:2",
+      "esp:TX2",
+      "green",
+      []
+    ],
+    [
+      "r_parking_echo_bottom:1",
+      "esp:TX2",
+      "green",
+      []
+    ],
+    [
+      "r_parking_echo_bottom:2",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "tank_level:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "tank_level:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "tank_level:SIG",
+      "esp:D32",
+      "green",
+      []
+    ],
+    [
+      "soil_moisture:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "soil_moisture:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "soil_moisture:SIG",
+      "esp:VP",
+      "green",
+      []
+    ],
+    [
+      "wind_speed:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "wind_speed:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "wind_speed:SIG",
+      "esp:VN",
+      "green",
+      []
+    ],
+    [
+      "rfid:3.3V",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "rfid:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "rfid:RST",
+      "esp:D33",
+      "green",
+      []
+    ],
+    [
+      "rfid:MISO",
+      "esp:D19",
+      "green",
+      []
+    ],
+    [
+      "rfid:MOSI",
+      "esp:D23",
+      "green",
+      []
+    ],
+    [
+      "rfid:SCK",
+      "esp:D18",
+      "green",
+      []
+    ],
+    [
+      "rfid:SDA",
+      "esp:D5",
+      "green",
+      []
+    ],
+    [
+      "shift:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "shift:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "shift:OE",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "shift:MR",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "esp:D25",
+      "shift:DS",
+      "green",
+      []
+    ],
+    [
+      "esp:D13",
+      "shift:SHCP",
+      "green",
+      []
+    ],
+    [
+      "esp:D14",
+      "shift:STCP",
+      "green",
+      []
+    ],
+    [
+      "shift:Q0",
+      "r_led_home:1",
+      "green",
+      []
+    ],
+    [
+      "r_led_home:2",
+      "led_home:A",
+      "green",
+      []
+    ],
+    [
+      "led_home:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "shift:Q1",
+      "r_led_factory:1",
+      "green",
+      []
+    ],
+    [
+      "r_led_factory:2",
+      "led_factory:A",
+      "green",
+      []
+    ],
+    [
+      "led_factory:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "shift:Q2",
+      "r_led_agriculture:1",
+      "green",
+      []
+    ],
+    [
+      "r_led_agriculture:2",
+      "led_agriculture:A",
+      "green",
+      []
+    ],
+    [
+      "led_agriculture:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "shift:Q3",
+      "r_led_energy:1",
+      "green",
+      []
+    ],
+    [
+      "r_led_energy:2",
+      "led_energy:A",
+      "green",
+      []
+    ],
+    [
+      "led_energy:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "shift:Q4",
+      "r_led_civic:1",
+      "green",
+      []
+    ],
+    [
+      "r_led_civic:2",
+      "led_civic:A",
+      "green",
+      []
+    ],
+    [
+      "led_civic:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "shift:Q5",
+      "r_led_street:1",
+      "green",
+      []
+    ],
+    [
+      "r_led_street:2",
+      "led_street:A",
+      "green",
+      []
+    ],
+    [
+      "led_street:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "barrier_servo:PWM",
+      "esp:D15",
+      "green",
+      []
+    ],
+    [
+      "barrier_servo:V+",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "barrier_servo:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "buzzer:2",
+      "esp:D12",
+      "green",
+      []
+    ],
+    [
+      "buzzer:1",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "relay_pump:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "relay_pump:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "shift:Q6",
+      "relay_pump:IN",
+      "green",
+      []
+    ],
+    [
+      "relay_pump:COM",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "relay_pump:NO",
+      "r_pump_load:1",
+      "green",
+      []
+    ],
+    [
+      "r_pump_load:2",
+      "pump_load:A",
+      "green",
+      []
+    ],
+    [
+      "pump_load:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "relay_fan:VCC",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "relay_fan:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "shift:Q7",
+      "relay_fan:IN",
+      "green",
+      []
+    ],
+    [
+      "relay_fan:COM",
+      "esp:VIN",
+      "red",
+      []
+    ],
+    [
+      "relay_fan:NO",
+      "r_fan_load:1",
+      "green",
+      []
+    ],
+    [
+      "r_fan_load:2",
+      "fan_load:A",
+      "green",
+      []
+    ],
+    [
+      "fan_load:C",
+      "esp:GND.2",
+      "black",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "auto",
+    "newline": "lf"
+  },
+  "dependencies": {}
+}

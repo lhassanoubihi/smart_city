@@ -1,0 +1,32 @@
+name: Smart City simulation smoke test
+version: 1
+author: The Smart City
+
+# Run with Wokwi CLI after building the ESP32 firmware. The scenario uses only
+# fictitious demonstration data and does not contain broker credentials.
+steps:
+  - wait-serial: 'SMART_CITY_SIMULATION'
+
+  # Toggle HOME off through the same JSON contract used by MQTT.
+  - write-serial: "{\"device\":\"smart-city-esp32\",\"action\":\"set_system\",\"system\":\"home-lights\",\"commandId\":\"demo-1\",\"value\":{\"on\":false,\"level\":0}}\n"
+  - wait-serial: '"commandId":"demo-1"'
+  - expect-pin:
+      part-id: shift
+      name: Q0
+      value: 0
+
+  # A retransmitted command id must not apply the command twice.
+  - write-serial: "{\"device\":\"smart-city-esp32\",\"action\":\"set_system\",\"system\":\"home-lights\",\"commandId\":\"demo-1\",\"value\":{\"on\":false,\"level\":0}}\n"
+  - wait-serial: '"status":"duplicate"'
+
+  # Exercise two controllable Wokwi inputs and the next telemetry cycle.
+  - set-control:
+      part-id: dht22
+      name: temperature
+      value: 31
+  - set-control:
+      part-id: tank_level
+      name: position
+      value: 0.05
+  - delay: 3000ms
+  - wait-serial: '[simulation] telemetry'
